@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #fffdf8;
+  --color-cream: #f8f1e8;
+  --color-parchment: #efe5d5;
+  --color-maroon: #790f20;
+  --color-burgundy: #8b1529;
+  --color-rose-soft: #d9a1a5;
+  --color-gold: #b9955b;
+  --color-gold-deep: #8f6e3a;
+  --color-ink: #3a1219;
+  --color-muted: #76585c;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Lora", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+}
+
+@layer base {
+  html {
+    background-color: #fffdf8;
+    color: #3a1219;
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #fffdf8;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: #b9955b;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Fine ivory linen paper grain for the physical wedding scroll */
+.paper-texture {
+  background-color: #fffdf8;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(185, 149, 91, 0.06) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 90%, rgba(121, 15, 32, 0.04) 0%, transparent 55%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(185, 149, 91, 0.018) 0px,
+      rgba(185, 149, 91, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(121, 15, 32, 0.012) 0px,
+      rgba(121, 15, 32, 0.012) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+}
+
+/* Feathered edge mask so the studio bride & groom portrait melts invisibly onto ivory */
+.portrait-cutout-mask {
+  -webkit-mask-image:
+    radial-gradient(ellipse 68% 82% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.85) 72%, transparent 99%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 88%, transparent 100%);
+  mask-image:
+    radial-gradient(ellipse 68% 82% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.85) 72%, transparent 99%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* Push near-ivory watercolor JPG backgrounds to pure white so multiply makes them 100% invisible */
+.floral-cutout-blend {
+  mix-blend-mode: multiply;
+  filter: brightness(1.06) contrast(1.1) saturate(1.08);
+  -webkit-mask-image: radial-gradient(ellipse 78% 78% at 50% 50%, #000 68%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 78% at 50% 50%, #000 68%, transparent 100%);
+}
+
+/* Push corner floral JPG backgrounds cleanly to pure white without cutting corner edges */
+.floral-corner-blend {
+  mix-blend-mode: multiply;
+  filter: brightness(1.06) contrast(1.11) saturate(1.06);
+}
+
+/* Subtle edge feather for the 9:16 canvas sequence so text near the edges stays razor-sharp */
+.webp-blend-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 2.5%,
+    #000 97.5%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 2.5%,
+    #000 97.5%,
+    transparent 100%
+  );
+}
+
+/* Realistic cylindrical scroll roller gradients */
+.scroll-cylinder {
+  background: linear-gradient(
+    to bottom,
+    #8f6e3a 0%,
+    #d4b67e 16%,
+    #f9f1e2 34%,
+    #fffdf8 50%,
+    #e8d8bf 70%,
+    #bfa378 88%,
+    #7f6030 100%
+  );
+}
+
+.paper-cylinder {
+  background: linear-gradient(
+    to bottom,
+    #c6b095 0%,
+    #e9dcc8 14%,
+    #fffdf8 38%,
+    #faf4ea 64%,
+    #dbcab2 86%,
+    #9f8468 100%
+  );
+}
+
+.brass-finial {
+  background: linear-gradient(
+    to bottom,
+    #6e4f20 0%,
+    #b9955b 24%,
+    #f2dfb5 48%,
+    #b9955b 74%,
+    #5c4019 100%
+  );
+}
+
+/* Delicate falling rose petals */
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) rotateX(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.88;
+  }
+  50% {
+    transform: translate3d(var(--petal-drift-mid, 28px), 48vh, 0) rotate(140deg) rotateX(55deg);
+    opacity: 0.82;
+  }
+  90% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(var(--petal-drift-end, -18px), 106vh, 0) rotate(290deg) rotateX(110deg);
+    opacity: 0;
+  }
+}
+
+.animate-petal {
+  animation: petalFall var(--petal-duration, 12s) linear var(--petal-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes gentleWarmGlow {
+  0%,
+  100% {
+    opacity: 0.36;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.62;
+    transform: scale(1.06);
+  }
+}
+
+.animate-warm-glow {
+  animation: gentleWarmGlow 5.5s ease-in-out infinite;
+}
+
+@keyframes subtleCueFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+.animate-cue-float {
+  animation: subtleCueFloat 2.4s ease-in-out infinite;
+}
+
+@keyframes countdownPulse {
+  0% {
+    opacity: 0.45;
+    transform: translateY(-3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-digit-tick {
+  animation: countdownPulse 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-petal,
+  .animate-warm-glow,
+  .animate-cue-float,
+  .animate-digit-tick {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Ashwin & Haritha — Wedding Invitation",
+  "description": "A cinematic 3D scrolling wedding invitation for Ashwin & Haritha, celebrating on 20 September 2027 at Grand Palace Auditorium, Calicut.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
