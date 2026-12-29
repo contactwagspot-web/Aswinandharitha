@@ -99,23 +99,6 @@
   filter: brightness(1.06) contrast(1.11) saturate(1.06);
 }
 
-/* Subtle edge feather for the 9:16 canvas sequence so text near the edges stays razor-sharp */
-.webp-blend-mask {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 2.5%,
-    #000 97.5%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 2.5%,
-    #000 97.5%,
-    transparent 100%
-  );
-}
 
 /* Realistic cylindrical scroll roller gradients */
 .scroll-cylinder {

@@ -5,27 +5,16 @@ interface FloatingNavProps {
 }
 
 const NAV_LINKS = [
-  { id: 'intro', label: 'Intro' },
   { id: 'hero', label: 'Couple' },
   { id: 'invitation', label: 'Invitation' },
   { id: 'details', label: 'Details' },
 ];
 
 export const FloatingNav: React.FC<FloatingNavProps> = ({ onNavigate }) => {
-  const [visible, setVisible] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const hero = document.getElementById('hero');
-      if (!hero) {
-        setVisible(window.scrollY > window.innerHeight * 2.2);
-        return;
-      }
-      // Stay cleanly hidden during the full pinned scroll animation
-      const rect = hero.getBoundingClientRect();
-      setVisible(rect.top <= window.innerHeight * 0.25);
-    };
-
+    const handleScroll = () => setScrolled(window.scrollY > 24);
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -44,14 +33,14 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({ onNavigate }) => {
   };
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${
-        visible
-          ? 'translate-y-0 opacity-100 pointer-events-auto'
-          : '-translate-y-full opacity-0 pointer-events-none'
-      }`}
-    >
-      <div className="bg-[#FFFDF8]/92 backdrop-blur-md border-b border-[#B9955B]/25">
+    <header className="fixed top-0 inset-x-0 z-40">
+      <div
+        className={`transition-colors duration-300 border-b ${
+          scrolled
+            ? 'bg-[#FFFDF8]/95 backdrop-blur-md border-[#B9955B]/30'
+            : 'bg-[#FFFDF8]/80 backdrop-blur-sm border-[#B9955B]/15'
+        }`}
+      >
         <div className="max-w-6xl mx-auto px-5 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-8">
           <a
             href="#hero"

@@ -3,12 +3,9 @@ import assert from 'node:assert/strict';
 import {
   computeCountdown,
   computeScrollRollState,
-  computeWebpFrameIndex,
   createRsvpRecord,
-  getIntroFramePath,
   padTwo,
   validateRsvpForm,
-  WEBP_FRAME_COUNT,
   WEDDING_TARGET_MS,
 } from './weddingMath';
 
@@ -40,15 +37,6 @@ test('padTwo pads single digits with leading zero', () => {
   assert.equal(padTwo(7), '07');
   assert.equal(padTwo(12), '12');
   assert.equal(padTwo(345), '345');
-});
-
-test('computeWebpFrameIndex clamps scroll progress and maps accurately to 120 frames', () => {
-  assert.equal(computeWebpFrameIndex(-0.5, 120), 0);
-  assert.equal(computeWebpFrameIndex(0, 120), 0);
-  assert.equal(computeWebpFrameIndex(0.5, 120), 60);
-  assert.equal(computeWebpFrameIndex(1, 120), 119);
-  assert.equal(computeWebpFrameIndex(1.8, 120), 119);
-  assert.equal(computeWebpFrameIndex(0.5, 1), 0);
 });
 
 test('computeScrollRollState starts rolled and finishes fully open and flat', () => {
@@ -102,12 +90,4 @@ test('createRsvpRecord trims fields and normalizes declining guest count', () =>
     message: 'Sending blessings',
     submittedAt: '2027-01-10T10:00:00.000Z',
   });
-});
-
-test('getIntroFramePath zero-pads indices and clamps out-of-range frames', () => {
-  assert.equal(getIntroFramePath(-5), 'frames/frame_000.webp');
-  assert.equal(getIntroFramePath(0), 'frames/frame_000.webp');
-  assert.equal(getIntroFramePath(7), 'frames/frame_007.webp');
-  assert.equal(getIntroFramePath(48), 'frames/frame_048.webp');
-  assert.equal(getIntroFramePath(WEBP_FRAME_COUNT + 20), `frames/frame_${String(WEBP_FRAME_COUNT - 1).padStart(3, '0')}.webp`);
 });

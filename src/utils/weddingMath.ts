@@ -10,14 +10,6 @@ export const WEDDING_TARGET_MS = Date.parse(WEDDING_TARGET_ISO);
 export const GOOGLE_MAPS_DIRECTIONS_URL =
   'https://www.google.com/maps/dir/?api=1&destination=Grand+Palace+Auditorium+Calicut+Kerala';
 
-export const WEBP_INTRO_PATH = 'assets/aistudio/Aswin_a777bf6c.webp';
-export const WEBP_FRAME_COUNT = 96;
-
-export function getIntroFramePath(index: number): string {
-  const clamped = Math.max(0, Math.min(WEBP_FRAME_COUNT - 1, Math.round(index)));
-  return `frames/frame_${String(clamped).padStart(3, '0')}.webp`;
-}
-
 export interface CountdownValues {
   days: number;
   hours: number;
@@ -57,15 +49,6 @@ export function clamp01(value: number): number {
   if (value <= 0) return 0;
   if (value >= 1) return 1;
   return value;
-}
-
-/**
- * Maps normalized scroll progress (0..1) to an exact animated WebP frame index.
- */
-export function computeWebpFrameIndex(progress: number, frameCount: number): number {
-  if (!Number.isFinite(frameCount) || frameCount <= 1) return 0;
-  const clamped = clamp01(progress);
-  return Math.min(frameCount - 1, Math.round(clamped * (frameCount - 1)));
 }
 
 export interface RollTransformState {

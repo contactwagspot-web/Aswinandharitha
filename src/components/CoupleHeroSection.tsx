@@ -112,7 +112,7 @@ export const CoupleHeroSection: React.FC = () => {
       id="hero"
       ref={sectionRef}
       aria-label="Ashwin and Haritha wedding announcement"
-      className="relative w-full min-h-[100svh] flex flex-col justify-center overflow-hidden bg-[#FFFDF8] py-20 sm:py-24 lg:py-28 px-5 sm:px-8"
+      className="relative w-full min-h-[100svh] flex flex-col justify-center overflow-hidden bg-[#FFFDF8] pt-24 pb-16 sm:pt-28 sm:pb-20 lg:py-24 px-5 sm:px-8"
     >
       {/* Subtle ivory-to-warm-cream vignette matching the invitation palette */}
       <div
